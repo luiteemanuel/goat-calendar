@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Calendar Goat
+Comment=Agenda multi-conta (Google + Microsoft)
+Exec=calendar-goat
+Icon=calendar-goat
+Terminal=false
+Type=Application
+Categories=Office;Calendar;
+Keywords=calendar;agenda;google;outlook;hotmail;
+StartupNotify=true

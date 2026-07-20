@@ -1,0 +1,68 @@
+:root {
+  --font-ui: "Sora", sans-serif;
+  --font-brand: "Literata", serif;
+
+  --ink: #10242b;
+  --ink-soft: #3d5560;
+  --muted: #6b8490;
+  --line: rgba(16, 36, 43, 0.1);
+  --line-strong: rgba(16, 36, 43, 0.16);
+
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #f4f8f7;
+  --panel: rgba(255, 255, 255, 0.88);
+
+  --accent: #1fa7a0;
+  --accent-deep: #0b3d4a;
+  --accent-soft: rgba(31, 167, 160, 0.14);
+  --danger: #c23b3b;
+  --danger-soft: rgba(194, 59, 59, 0.14);
+
+  --shadow: 0 18px 50px rgba(11, 61, 74, 0.1);
+  --radius: 16px;
+  --hour-h: 56px;
+
+  --bg-0: #d7ebe7;
+  --bg-1: #eef5f3;
+  --bg-2: #f7faf9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #b9ddd8 0%, transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, #c9e0ef 0%, transparent 50%),
+    linear-gradient(165deg, var(--bg-0), var(--bg-1) 40%, var(--bg-2));
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 61, 74, 0.18);
+  border-radius: 999px;
+}

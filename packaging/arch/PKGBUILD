@@ -1,0 +1,37 @@
+# Maintainer: luite
+#
+# Pacote Arch local. Na raiz do repo:
+#   ./scripts/install-arch.sh
+
+pkgname=calendar-goat
+pkgver=0.3.0
+pkgrel=1
+pkgdesc="Agenda multi-conta para Linux (Google Calendar + Microsoft Graph)"
+arch=('x86_64')
+url="https://github.com/luite/calendar-goat"
+license=('MIT')
+depends=(
+  'webkit2gtk-4.1'
+  'gtk3'
+  'libappindicator-gtk3'
+  'librsvg'
+  'openssl'
+)
+optdepends=(
+  'libnotify: notificações desktop'
+)
+options=('!strip')
+source=(
+  'calendar-goat.desktop'
+  'calendar-goat.bin'
+  'calendar-goat.png'
+)
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+
+package() {
+  install -Dm755 "$srcdir/calendar-goat.bin" "$pkgdir/usr/bin/calendar-goat"
+  install -Dm644 "$srcdir/calendar-goat.desktop" \
+    "$pkgdir/usr/share/applications/calendar-goat.desktop"
+  install -Dm644 "$srcdir/calendar-goat.png" \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/calendar-goat.png"
+}

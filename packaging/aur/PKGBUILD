@@ -1,0 +1,63 @@
+# Maintainer: luite
+#
+# PKGBUILD para publicar no AUR (build a partir do Git).
+# Antes de enviar: atualize url/source com o repositório real e rode:
+#   updpkgsums
+#   makepkg --printsrcinfo > .SRCINFO
+#
+# pkgname no AUR: calendar-goat
+
+pkgname=calendar-goat
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Agenda multi-conta para Linux (Google Calendar + Microsoft Graph)"
+arch=('x86_64')
+url="https://github.com/luite/calendar-goat"
+license=('MIT')
+depends=(
+  'webkit2gtk-4.1'
+  'gtk3'
+  'libappindicator-gtk3'
+  'librsvg'
+  'openssl'
+)
+makedepends=(
+  'cargo'
+  'nodejs'
+  'npm'
+  'git'
+)
+optdepends=(
+  'libnotify: notificações desktop'
+)
+options=('!lto')
+# Troque pela tag/commit do GitHub quando publicar:
+source=("$pkgname-$pkgver.tar.gz::https://github.com/luite/calendar-goat/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$srcdir/calendar-goat-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  npm ci
+}
+
+build() {
+  cd "$srcdir/calendar-goat-$pkgver"
+  export CARGO_HOME="$srcdir/cargo-home"
+  export CARGO_TARGET_DIR="$srcdir/cargo-target"
+  npm run tauri build -- --bundles deb
+}
+
+package() {
+  cd "$srcdir/calendar-goat-$pkgver"
+  local bin
+  bin="$(find "$srcdir/cargo-target/release" -maxdepth 1 -type f -name calendar-goat | head -n1)"
+  if [[ -z "$bin" ]]; then
+    bin="$(find src-tauri/target/release -maxdepth 1 -type f -name calendar-goat | head -n1)"
+  fi
+  install -Dm755 "$bin" "$pkgdir/usr/bin/calendar-goat"
+  install -Dm644 packaging/arch/calendar-goat.desktop \
+    "$pkgdir/usr/share/applications/calendar-goat.desktop"
+  install -Dm644 src/assets/goat-icon.png \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/calendar-goat.png"
+}

@@ -1,0 +1,155 @@
+.cg-grid-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+  overflow: hidden;
+}
+
+.cg-allday {
+  display: grid;
+  grid-template-columns: 64px repeat(7, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  min-height: 42px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.cg-allday.single {
+  grid-template-columns: 64px 1fr;
+}
+
+.cg-gutter-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  padding: 0.55rem 0.35rem;
+  text-align: right;
+}
+
+.cg-allday-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-left: 1px solid var(--line);
+  min-height: 42px;
+}
+
+.cg-allday-chip {
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.68rem;
+  padding: 0.2rem 0.4rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cg-allday-chip.conflict {
+  box-shadow: 0 0 0 2px var(--danger);
+}
+
+.cg-timegrid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.cg-week-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 64px repeat(7, 1fr);
+  background: rgba(247, 251, 250, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.cg-day-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.55rem 0.25rem;
+  border-left: 1px solid var(--line);
+  text-transform: capitalize;
+}
+
+.cg-day-head span {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.cg-day-head strong {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.cg-day-head.today strong {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+
+.cg-week-body {
+  display: grid;
+  grid-template-columns: 64px repeat(7, 1fr);
+  position: relative;
+}
+
+.cg-week-body.single {
+  grid-template-columns: 64px 1fr;
+}
+
+.cg-hours {
+  position: relative;
+}
+
+.cg-hour {
+  height: var(--hour-h);
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-align: right;
+  padding-right: 0.4rem;
+  transform: translateY(-0.45rem);
+}
+
+.cg-day-col {
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+
+.cg-slot {
+  height: var(--hour-h);
+  border-bottom: 1px solid var(--line);
+}
+
+.cg-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--danger);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cg-now::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger);
+}

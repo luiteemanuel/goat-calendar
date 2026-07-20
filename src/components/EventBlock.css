@@ -1,0 +1,42 @@
+.cg-event {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  border: none;
+  border-radius: 8px;
+  padding: 0.25rem 0.4rem;
+  color: #fff;
+  text-align: left;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cg-event:hover {
+  transform: scale(1.015);
+  filter: brightness(1.05);
+  z-index: 3;
+}
+
+.cg-event strong {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cg-event span {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.9;
+}
+
+.cg-event.conflict {
+  box-shadow:
+    inset 3px 0 0 #ffd2d2,
+    0 0 0 2px rgba(194, 59, 59, 0.85),
+    0 4px 12px rgba(194, 59, 59, 0.25);
+}
